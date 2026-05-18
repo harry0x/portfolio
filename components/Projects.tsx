@@ -100,7 +100,7 @@ function ProjectCard({ project }: { project: Project }) {
       <div className="flex items-center justify-between mt-3">
         <button
           onClick={() => setOpen(!open)}
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium bg-transparent border-none cursor-pointer p-0 transition-colors duration-200 text-zinc-500 hover:text-amber-600 dark:text-zinc-400 dark:hover:text-amber-500"
+          className={`inline-flex items-center gap-1.5 text-[13px] font-medium bg-transparent border-none cursor-pointer p-0 transition-colors duration-200 text-zinc-500 hover:text-amber-600 dark:text-zinc-400 dark:hover:text-amber-500`}
           id={`proj-toggle-${project.title.toLowerCase().replace(/\s/g, "-")}`}
         >
           Know More
@@ -111,10 +111,7 @@ function ProjectCard({ project }: { project: Project }) {
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
-            style={{
-              transform: open ? "rotate(180deg)" : "rotate(0deg)",
-              transition: "transform 0.2s ease",
-            }}
+            className={`transition-transform duration-200 ease-in-out ${open ? "rotate-180" : "rotate-0"}`}
           >
             <polyline points="6 9 12 15 18 9" />
           </svg>

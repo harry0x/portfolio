@@ -138,16 +138,13 @@ export default function GithubActivity() {
         ) : (
           <div>
             {/* Month labels */}
-            <div className="flex gap-0 mb-1.5" style={{ paddingLeft: "0px" }}>
+            <div className="flex gap-0 mb-1.5 pl-0">
               {months.map((m, i) => (
                 <span
                   key={i}
-                  className="text-[10px] text-zinc-500 dark:text-zinc-400 transition-colors duration-300"
+                  className="relative w-0 whitespace-nowrap text-[10px] text-zinc-500 dark:text-zinc-400 transition-colors duration-300"
                   style={{
-                    position: "relative",
                     left: `${m.col * 13}px`,
-                    width: 0,
-                    whiteSpace: "nowrap",
                   }}
                 >
                   {m.label}

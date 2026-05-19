@@ -1,4 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Personal Portfolio
+
+A minimalist, high-performance personal portfolio website built with Next.js, React, and Tailwind CSS.
+
+## Features
+
+- **Minimalist Design**: Clean and modern single-column layout.
+- **Dark/Light Mode**: Full support for system and manual theme toggling.
+- **Interactive Components**: Engaging UI elements including experience timelines and project expansion cards.
+- **GitHub Integration**: Live GitHub contribution heatmap and activity feed.
+- **Responsive**: Fully responsive design for mobile, tablet, and desktop devices.
+- **Performant**: Built with Next.js App Router for optimal performance and SEO.
+
+## Tech Stack
+
+- [Next.js](https://nextjs.org/) - React Framework
+- [React](https://react.dev/) - UI Library
+- [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS Framework
+- [TypeScript](https://www.typescriptlang.org/) - Static Typing
 
 ## Getting Started
 
@@ -16,19 +34,12 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-## Learn More
+- `app/`: Next.js App Router pages and layouts.
+- `components/`: Reusable React components (Hero, Experience, Projects, GitHub Feed, etc.).
+- `public/`: Static assets.
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The easiest way to deploy this Next.js app is to use the [Vercel Platform](https://vercel.com/new). Check out the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

@@ -61,7 +61,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-[#f4f4f5] dark:bg-[#0a0a0a] text-[#18181b] dark:text-[#fafafa] font-sans antialiased transition-colors duration-300 selection:bg-amber-600 selection:text-white min-h-screen">
+      <body className="font-sans antialiased transition-colors duration-300 selection:bg-amber-600 selection:text-white min-h-screen bg-fixed bg-gradient-to-br from-zinc-50 to-zinc-100 dark:from-[#050505] dark:via-[#0a0a0a] dark:to-[#111111] dark:bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))]">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

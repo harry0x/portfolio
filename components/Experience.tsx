@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Briefcase, ChevronDown } from "lucide-react";
 
 interface ExperienceItem {
   role: string;
@@ -37,76 +39,86 @@ const experiences: ExperienceItem[] = [
   },
 ];
 
-function ExperienceCard({ item }: { item: ExperienceItem }) {
+function ExperienceCard({ item, index }: { item: ExperienceItem; index: number }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="border border-dashed rounded-xl p-5 md:p-6 transition-all duration-300 border-zinc-200 bg-white hover:border-zinc-300 hover:shadow-sm dark:border-neutral-800 dark:bg-[#141414] dark:hover:border-neutral-700 dark:hover:shadow-[0_2px_8px_rgba(0,0,0,0.2)]">
-      <div className="flex items-start justify-between gap-4">
+    <motion.div 
+      initial={{ opacity: 0, x: -20 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
+      className="glass-panel rounded-2xl p-6 transition-all duration-300 hover:shadow-lg relative overflow-hidden"
+    >
+      <div className="absolute top-0 left-0 w-1.5 h-full bg-amber-500 rounded-l-2xl"></div>
+      
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pl-2">
         <div>
-          <h3 className="font-semibold text-[0.9375rem]">{item.role}</h3>
-          <div className="flex items-center gap-2 mt-1">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-zinc-500 dark:text-zinc-400 shrink-0">
-              <rect x="2" y="3" width="20" height="14" rx="2" />
-              <path d="M8 21h8M12 17v4" />
-            </svg>
-            <span className="text-sm text-zinc-500 dark:text-zinc-400 transition-colors duration-300">{item.company}</span>
+          <h3 className="font-bold text-lg text-zinc-900 dark:text-zinc-100">{item.role}</h3>
+          <div className="flex items-center gap-2 mt-1.5">
+            <Briefcase size={16} className="text-amber-600 dark:text-amber-500 shrink-0" />
+            <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300 transition-colors duration-300">{item.company}</span>
           </div>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 transition-colors duration-300 mt-0.5">{item.companyDesc}</p>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400 transition-colors duration-300 mt-1">{item.companyDesc}</p>
         </div>
-        <span className="text-xs text-zinc-500 dark:text-zinc-400 transition-colors duration-300 font-mono whitespace-nowrap mt-1">
+        <span className="text-sm font-mono text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 px-3 py-1 rounded-full whitespace-nowrap mt-2 sm:mt-0">
           {item.period}
         </span>
       </div>
 
-      {open && (
-        <div className="mt-4 space-y-3">
-          <div className="space-y-2">
-            {item.bullets.map((b, i) => (
-              <p key={i} className="text-sm text-zinc-500 dark:text-zinc-400 transition-colors duration-300 leading-relaxed">
-                {b}
-              </p>
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-2 pt-2">
-            {item.tags.map((tag) => (
-              <span key={tag} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-mono text-xs border transition-all duration-300 bg-zinc-50 border-zinc-200 text-zinc-500 dark:bg-[#1a1a1a] dark:border-neutral-800 dark:text-zinc-400">
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {open && (
+          <motion.div 
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="mt-5 space-y-3 pl-2"
+          >
+            <div className="space-y-2.5">
+              {item.bullets.map((b, i) => (
+                <div key={i} className="flex gap-2 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                  <span className="text-amber-600 dark:text-amber-500 mt-0.5">•</span>
+                  <span>{b}</span>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2 pt-3">
+              {item.tags.map((tag) => (
+                <span key={tag} className="inline-flex items-center px-2.5 py-1 rounded-full font-mono text-xs font-medium bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 transition-colors">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <button
         onClick={() => setOpen(!open)}
-        className={`inline-flex items-center gap-1.5 text-[13px] font-medium bg-transparent border-none cursor-pointer p-0 transition-colors duration-200 text-zinc-500 hover:text-amber-600 dark:text-zinc-400 dark:hover:text-amber-500 mt-3`}
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-600 dark:text-amber-500 hover:text-amber-700 dark:hover:text-amber-400 transition-colors duration-200 mt-5 pl-2"
         id={`exp-toggle-${item.company.toLowerCase().replace(/\s/g, "-")}`}
       >
-        Know More
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          className={`transition-transform duration-200 ease-in-out ${open ? "rotate-180" : "rotate-0"}`}
-        >
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
+        {open ? "Show Less" : "Know More"}
+        <ChevronDown size={16} className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
       </button>
-    </div>
+    </motion.div>
   );
 }
 
 export default function Experience() {
   return (
-    <section className="max-w-[680px] mx-auto px-6 py-12">
-      <h2 className="font-mono text-[13px] tracking-wider mb-5 transition-colors duration-300 text-zinc-500 dark:text-zinc-400">Experience</h2>
-      <div className="space-y-4">
-        {experiences.map((exp) => (
-          <ExperienceCard key={exp.company} item={exp} />
+    <section className="max-w-[680px] mx-auto px-6 py-12" id="experience">
+      <motion.h2 
+        initial={{ opacity: 0, x: -20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        className="font-mono text-sm tracking-wider mb-8 transition-colors duration-300 text-zinc-500 dark:text-zinc-400 font-semibold uppercase"
+      >
+        Experience
+      </motion.h2>
+      <div className="space-y-6">
+        {experiences.map((exp, idx) => (
+          <ExperienceCard key={exp.company} item={exp} index={idx} />
         ))}
       </div>
     </section>

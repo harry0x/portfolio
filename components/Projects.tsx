@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
+import Image from "next/image";
+import { Github, ExternalLink, ChevronDown } from "lucide-react";
 
 interface Project {
   title: string;
@@ -9,6 +12,7 @@ interface Project {
   tags: string[];
   repo?: string;
   live?: string;
+  image: string;
 }
 
 const projects: Project[] = [
@@ -23,6 +27,7 @@ const projects: Project[] = [
       "Laravel backend with REST APIs for data management.",
     ],
     tags: ["React Native", "Laravel", "WhatsApp API", "Razorpay"],
+    image: "/powerledger.png"
   },
   {
     title: "MERN Chat App",
@@ -34,8 +39,9 @@ const projects: Project[] = [
       "Redis caching layer for improved performance and session management.",
       "Zustand for lightweight, scalable client-side state management.",
     ],
-    tags: ["React.js", "Node.js", "MongoDB", "TypeScript", "Socket.io", "Redis"],
+    tags: ["React.js", "Node.js", "MongoDB", "Socket.io", "Redis"],
     repo: "https://github.com/harry0x",
+    image: "/chat_app.png"
   },
   {
     title: "E-Commerce Platform",
@@ -48,6 +54,7 @@ const projects: Project[] = [
       "Admin panel for inventory and order management.",
     ],
     tags: ["React Native", "Laravel", "MySQL"],
+    image: "/ecommerce.png"
   },
   {
     title: "EMS — Employee Management",
@@ -61,102 +68,113 @@ const projects: Project[] = [
     ],
     tags: ["React.js", "Node.js", "GitHub Actions", "n8n"],
     repo: "https://github.com/harry0x",
+    image: "/ems.png"
   },
 ];
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="border border-dashed rounded-xl p-5 md:p-6 transition-all duration-300 border-zinc-200 bg-white hover:border-zinc-300 hover:shadow-sm dark:border-neutral-800 dark:bg-[#141414] dark:hover:border-neutral-700 dark:hover:shadow-[0_2px_8px_rgba(0,0,0,0.2)]">
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex-1">
-          <h3 className="font-semibold text-[0.9375rem]">{project.title}</h3>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 transition-colors duration-300 mt-1.5 leading-relaxed">
-            {project.description}
-          </p>
+    <motion.div 
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
+      className="glass-panel rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group"
+    >
+      <div className="relative h-48 w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900">
+        <Image 
+          src={project.image} 
+          alt={project.title} 
+          fill 
+          className="object-cover transition-transform duration-700 group-hover:scale-105" 
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-5">
+           <h3 className="font-bold text-xl text-white tracking-tight">{project.title}</h3>
         </div>
       </div>
+      
+      <div className="p-5 md:p-6">
+        <p className="text-[0.9375rem] text-zinc-600 dark:text-zinc-300 transition-colors duration-300 leading-relaxed">
+          {project.description}
+        </p>
 
-      {open && (
-        <div className="mt-4 space-y-3">
-          <div className="space-y-2">
-            {project.bullets.map((b, i) => (
-              <p key={i} className="text-sm text-zinc-500 dark:text-zinc-400 transition-colors duration-300 leading-relaxed">
-                {b}
-              </p>
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-2 pt-2">
-            {project.tags.map((tag) => (
-              <span key={tag} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-mono text-xs border transition-all duration-300 bg-zinc-50 border-zinc-200 text-zinc-500 dark:bg-[#1a1a1a] dark:border-neutral-800 dark:text-zinc-400">
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <div className="flex items-center justify-between mt-3">
-        <button
-          onClick={() => setOpen(!open)}
-          className={`inline-flex items-center gap-1.5 text-[13px] font-medium bg-transparent border-none cursor-pointer p-0 transition-colors duration-200 text-zinc-500 hover:text-amber-600 dark:text-zinc-400 dark:hover:text-amber-500`}
-          id={`proj-toggle-${project.title.toLowerCase().replace(/\s/g, "-")}`}
-        >
-          Know More
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            className={`transition-transform duration-200 ease-in-out ${open ? "rotate-180" : "rotate-0"}`}
+        {open && (
+          <motion.div 
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            className="mt-4 space-y-3"
           >
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
-        </button>
+            <div className="space-y-2">
+              {project.bullets.map((b, i) => (
+                <div key={i} className="flex gap-2 text-[0.9375rem] text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                  <span className="text-amber-600 dark:text-amber-500 mt-0.5">•</span>
+                  <span>{b}</span>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2 pt-3">
+              {project.tags.map((tag) => (
+                <span key={tag} className="inline-flex items-center px-2.5 py-1 rounded-full font-mono text-xs font-medium bg-amber-100/50 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+        )}
 
-        <div className="flex items-center gap-4">
-          {project.repo && (
-            <a
-              href={project.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-500 transition-colors duration-200"
-            >
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
-              </svg>
-              Repo
-            </a>
-          )}
-          {project.live && (
-            <a
-              href={project.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-500 transition-colors duration-200"
-            >
-              Visit
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M7 17L17 7M17 7H7M17 7v10" />
-              </svg>
-            </a>
-          )}
+        <div className="flex items-center justify-between mt-5 pt-5 border-t border-zinc-200 dark:border-white/10">
+          <button
+            onClick={() => setOpen(!open)}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-600 dark:text-amber-500 hover:text-amber-700 dark:hover:text-amber-400 transition-colors duration-200"
+          >
+            {open ? "Show Less" : "Know More"}
+            <ChevronDown size={16} className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+          </button>
+
+          <div className="flex items-center gap-4">
+            {project.repo && (
+              <a
+                href={project.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors duration-200"
+              >
+                <Github size={16} /> Repo
+              </a>
+            )}
+            {project.live && (
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors duration-200"
+              >
+                <ExternalLink size={16} /> Visit
+              </a>
+            )}
+          </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
 export default function Projects() {
   return (
-    <section className="max-w-[680px] mx-auto px-6 py-12">
-      <h2 className="font-mono text-[13px] tracking-wider mb-5 transition-colors duration-300 text-zinc-500 dark:text-zinc-400">{"Projects I've Built"}</h2>
-      <div className="space-y-4">
-        {projects.map((p) => (
-          <ProjectCard key={p.title} project={p} />
+    <section className="max-w-[680px] mx-auto px-6 py-12" id="projects">
+      <motion.h2 
+        initial={{ opacity: 0, x: -20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        className="font-mono text-sm tracking-wider mb-8 transition-colors duration-300 text-zinc-500 dark:text-zinc-400 font-semibold uppercase"
+      >
+        Projects I've Built
+      </motion.h2>
+      <div className="space-y-6">
+        {projects.map((p, idx) => (
+          <ProjectCard key={p.title} project={p} index={idx} />
         ))}
       </div>
     </section>

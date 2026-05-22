@@ -37,9 +37,18 @@ export default function Header() {
       transition={{ duration: 0.5 }}
       className="sticky top-4 z-50 max-w-[680px] mx-auto px-6 py-4 glass-panel rounded-2xl flex items-center justify-between shadow-sm"
     >
-      <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 font-medium transition-colors duration-300">
-        <MapPin size={16} className="text-amber-600 dark:text-amber-500" />
-        <span className="hidden sm:inline">Abohar, Punjab</span>
+      <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 font-medium transition-colors duration-300">
+          <MapPin size={16} className="text-amber-600 dark:text-amber-500" />
+          <span className="hidden sm:inline">Abohar, Punjab</span>
+        </div>
+        <div className="hidden sm:flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 font-medium transition-colors duration-300 border-l border-zinc-200 dark:border-white/10 pl-4">
+          <span className="relative flex h-2.5 w-2.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+          <span className="font-mono text-[11px] uppercase tracking-wider">Available</span>
+        </div>
       </div>
       <div className="flex items-center gap-4">
         <span className="text-sm text-zinc-500 dark:text-zinc-400 font-mono transition-colors duration-300 bg-black/5 dark:bg-white/10 px-2 py-1 rounded-md">{time}</span>

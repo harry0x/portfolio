@@ -18,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Harry | Full-stack Developer Portfolio",
   description:
-    "Portfolio of Harry, a full-stack developer. Experience at Webcyst Softwares building React Native, Node.js, and Laravel applications. Projects across mobile apps, e-commerce, and real-time systems.",
+    "Portfolio of Harry, a full-stack developer. Experience at Websyst building React Native, Node.js, and Laravel applications. Projects across mobile apps, e-commerce, and real-time systems.",
   keywords: [
     "Full Stack Developer",
     "React Native",

@@ -7,6 +7,8 @@ A minimalist single-page portfolio built with the Next.js App Router, with dark 
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 
+🌐 **Live:** https://harry0x.github.io/portfolio/
+
 ## ✨ Features
 
 - Single-page layout: navbar, hero, experience, projects, skills, GitHub activity, contact and footer
@@ -35,8 +37,10 @@ A minimalist single-page portfolio built with the Next.js App Router, with dark 
 portfolio/
 ├── app/              # layout, page, global styles
 ├── components/       # Navbar, Hero, Experience, Projects, Skills, GithubFeed, Contact, Footer, ThemeProvider
+├── lib/basePath.ts   # path prefix for public/ images
 ├── public/           # project screenshots and hero image
-└── next.config.ts
+├── .github/workflows/deploy.yml   # GitHub Pages deploy
+└── next.config.ts    # static export (output: "export")
 ```
 
 ## 🚀 Run Locally
@@ -44,12 +48,15 @@ portfolio/
 ```bash
 npm install
 npm run dev       # http://localhost:3000
-npm run build
-npm run start
+npm run build     # static site in out/
 npm run lint
 ```
 
 No environment variables are required.
+
+## 🌐 Deployment
+
+The site is a static export (`output: "export"`). Every push to `main` builds it with `BASE_PATH=/portfolio` and deploys the `out/` folder to **GitHub Pages** through `.github/workflows/deploy.yml`.
 
 ## 👤 Developer
 

@@ -16,9 +16,9 @@ interface ExperienceItem {
 const experiences: ExperienceItem[] = [
   {
     role: "Full Stack Developer",
-    company: "Webcyst Softwares",
+    company: "Websyst",
     companyDesc: "Web and mobile app development agency.",
-    period: "2022 - Present",
+    period: "2024 - Present",
     bullets: [
       "Built and deployed React Native apps on iOS & Android for production users.",
       "Implemented WhatsApp Cloud API OTP authentication for secure user verification.",

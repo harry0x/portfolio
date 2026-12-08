@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { BASE_PATH } from "@/lib/basePath";
 import { Github, ExternalLink, ChevronDown } from "lucide-react";
 
 interface Project {
@@ -57,17 +58,18 @@ const projects: Project[] = [
     image: "/ecommerce.png"
   },
   {
-    title: "EMS — Employee Management",
+    title: "EMS: Employee Task Management",
     description:
-      "Employee management system with automated CI/CD pipeline using GitHub Actions and n8n workflow automation.",
+      "Role-based task management dashboard where an admin assigns tasks and employees track them. Runs fully in the browser.",
     bullets: [
-      "GitHub Actions CI/CD pipeline for automated testing and deployment.",
-      "n8n workflow automation for recurring tasks and notifications.",
-      "Role-based access control for different employee levels.",
-      "Dashboard with attendance, leave, and performance tracking.",
+      "Admin and employee logins with separate dashboards.",
+      "Admin creates tasks and assigns them to employees.",
+      "Employees accept, complete or fail tasks with live counts.",
+      "Auto-deployed to GitHub Pages with GitHub Actions.",
     ],
-    tags: ["React.js", "Node.js", "GitHub Actions", "n8n"],
-    repo: "https://github.com/harry0x",
+    tags: ["React.js", "Tailwind CSS", "Context API", "GitHub Actions"],
+    repo: "https://github.com/harry0x/ems",
+    live: "https://harry0x.github.io/ems/",
     image: "/ems.png"
   },
 ];
@@ -85,7 +87,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     >
       <div className="relative h-48 w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900">
         <Image 
-          src={project.image} 
+          src={`${BASE_PATH}${project.image}`} 
           alt={project.title} 
           fill 
           className="object-cover transition-transform duration-700 group-hover:scale-105" 

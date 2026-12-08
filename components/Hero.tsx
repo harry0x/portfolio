@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Mail } from "lucide-react";
 import Image from "next/image";
+import { BASE_PATH } from "@/lib/basePath";
 
 export default function Hero() {
   return (
@@ -14,7 +15,7 @@ export default function Hero() {
         className="mb-8 rounded-3xl overflow-hidden shadow-2xl relative h-56 w-full group"
       >
         <Image
-          src="/hero_abstract.png"
+          src={`${BASE_PATH}/hero_abstract.png`}
           alt="Abstract gradient background"
           fill
           className="object-cover opacity-90 group-hover:scale-105 transition-all duration-700"
@@ -60,7 +61,7 @@ export default function Hero() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
               </span>
-              Webcyst Softwares
+              Websyst
             </a>{" "}
             , where I build and deploy React Native apps, integrate payment
             gateways, and develop REST APIs.

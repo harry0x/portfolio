@@ -1,45 +1,56 @@
-# Personal Portfolio
+# 🌐 Portfolio: Personal Developer Website (Next.js)
 
-A minimalist, high-performance personal portfolio website built with Next.js, React, and Tailwind CSS.
+A minimalist single-page portfolio built with the Next.js App Router, with dark and light themes, an experience section, project cards, a skills grid and a live GitHub activity graph.
 
-## Features
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 
-- **Minimalist Design**: Clean and modern single-column layout.
-- **Dark/Light Mode**: Full support for system and manual theme toggling.
-- **Interactive Components**: Engaging UI elements including experience timelines and project expansion cards.
-- **GitHub Integration**: Live GitHub contribution heatmap and activity feed.
-- **Responsive**: Fully responsive design for mobile, tablet, and desktop devices.
-- **Performant**: Built with Next.js App Router for optimal performance and SEO.
+## ✨ Features
 
-## Tech Stack
+- Single-page layout: navbar, hero, experience, projects, skills, GitHub activity, contact and footer
+- Dark and light mode with a theme toggle
+- Experience timeline and project cards (PowerLedger, MERN chat app, e-commerce platform, EMS) with screenshots
+- Skills grouped by area (languages, frontend, backend, databases, state management, integrations, tools) with brand icons
+- GitHub activity heatmap and feed built from the public GitHub events API
+- Contact links for LinkedIn, GitHub, email and X
+- Page metadata and Open Graph tags set in the root layout
+- Smooth animations with Framer Motion
 
-- [Next.js](https://nextjs.org/) - React Framework
-- [React](https://react.dev/) - UI Library
-- [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS Framework
-- [TypeScript](https://www.typescriptlang.org/) - Static Typing
+## 🛠 Tech Stack
 
-## Getting Started
+| Part | Used |
+|---|---|
+| Framework | Next.js 16 (App Router), React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS 4 |
+| Animation and icons | Framer Motion, Lucide React, React Icons |
+| Fonts | Inter and JetBrains Mono via `next/font` |
+| Lint | ESLint with `eslint-config-next` |
 
-First, run the development server:
+## 📁 Project Structure
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+portfolio/
+├── app/              # layout, page, global styles
+├── components/       # Navbar, Hero, Experience, Projects, Skills, GithubFeed, Contact, Footer, ThemeProvider
+├── public/           # project screenshots and hero image
+└── next.config.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Run Locally
 
-## Project Structure
+```bash
+npm install
+npm run dev       # http://localhost:3000
+npm run build
+npm run start
+npm run lint
+```
 
-- `app/`: Next.js App Router pages and layouts.
-- `components/`: Reusable React components (Hero, Experience, Projects, GitHub Feed, etc.).
-- `public/`: Static assets.
+No environment variables are required.
 
-## Deployment
+## 👤 Developer
 
-The easiest way to deploy this Next.js app is to use the [Vercel Platform](https://vercel.com/new). Check out the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Hari Krishan** ([@harry0x](https://github.com/harry0x)), Full-Stack Developer
